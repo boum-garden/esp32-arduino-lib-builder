@@ -15,7 +15,7 @@ TINYUSB_REPO_URL="https://github.com/hathach/tinyusb.git"
 #
 echo "Updating ESP32 Arduino..."
 if [ ! -d "$AR_COMPS/arduino" ]; then
-	git clone $AR_REPO_URL "$AR_COMPS/arduino"
+	git clone -b release/v2.x "git@github.com:theodortruffer/arduino-esp32.git" "$AR_COMPS/arduino"
 fi
 
 if [ -z $AR_BRANCH ]; then
