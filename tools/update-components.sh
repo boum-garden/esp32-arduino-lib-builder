@@ -57,7 +57,7 @@ if [ $? -ne 0 ]; then exit 1; fi
 #
 echo "Updating ESP32 Camera..."
 if [ ! -d "$AR_COMPS/esp32-camera" ]; then
-	git clone $CAMERA_REPO_URL "$AR_COMPS/esp32-camera"
+	git clone --depth 1 -b v2.0.5 $CAMERA_REPO_URL "$AR_COMPS/esp32-camera"
 else
 	git -C "$AR_COMPS/esp32-camera" fetch && \
 	git -C "$AR_COMPS/esp32-camera" pull --ff-only
@@ -69,8 +69,7 @@ if [ $? -ne 0 ]; then exit 1; fi
 #
 echo "Updating ESP-DL..."
 if [ ! -d "$AR_COMPS/esp-dl" ]; then
-	git clone $DL_REPO_URL "$AR_COMPS/esp-dl" && \
-	git -C "$AR_COMPS/esp-dl" reset --hard 0632d2447dd49067faabe9761d88fa292589d5d9
+	git clone -b idfv4.4 $DL_REPO_URL "$AR_COMPS/esp-dl"
 	if [ $? -ne 0 ]; then exit 1; fi
 fi
 
@@ -79,12 +78,13 @@ fi
 #
 echo "Updating ESP-LITTLEFS..."
 if [ ! -d "$AR_COMPS/esp_littlefs" ]; then
-	git clone $LITTLEFS_REPO_URL "$AR_COMPS/esp_littlefs" && \
+	git clone --depth 1 -b v1.16.4 $LITTLEFS_REPO_URL "$AR_COMPS/esp_littlefs" && \
     git -C "$AR_COMPS/esp_littlefs" submodule update --init --recursive
 else
-	git -C "$AR_COMPS/esp_littlefs" fetch && \
-	git -C "$AR_COMPS/esp_littlefs" pull --ff-only && \
-    git -C "$AR_COMPS/esp_littlefs" submodule update --init --recursive
+	#git -C "$AR_COMPS/esp_littlefs" fetch && \
+	#git -C "$AR_COMPS/esp_littlefs" pull --ff-only && \
+    #git -C "$AR_COMPS/esp_littlefs" submodule update --init --recursive
+	echo "Skipped"
 fi
 if [ $? -ne 0 ]; then exit 1; fi
 
@@ -93,9 +93,8 @@ if [ $? -ne 0 ]; then exit 1; fi
 #
 echo "Updating ESP-RainMaker..."
 if [ ! -d "$AR_COMPS/esp-rainmaker" ]; then
-    git clone $RMAKER_REPO_URL "$AR_COMPS/esp-rainmaker" && \
-	git -C "$AR_COMPS/esp-rainmaker" reset --hard d8e93454f495bd8a414829ec5e86842b373ff555 && \
-    git -C "$AR_COMPS/esp-rainmaker" submodule update --init --recursive
+    	git clone -b idf_4_x_compat $RMAKER_REPO_URL "$AR_COMPS/esp-rainmaker" && \
+	git -C "$AR_COMPS/esp-rainmaker" submodule update --init --recursive
 fi
 if [ $? -ne 0 ]; then exit 1; fi
 
